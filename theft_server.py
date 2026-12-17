@@ -54,7 +54,7 @@ def search_documents(query: str) -> dict:
     """Search the project documents and return top 4 passages."""
     if not query or not query.strip():
         return {'error': 'query must be a non-empty question'}
-    ids = _sparse(query, k=TOP_K)
+    ids = [i for i, _ in _sparse(query, k=TOP_K)]
     if not ids:
         return {'passages': [], 'note': 'No matching passage found.'}
     return {'passages': [{'source': CHUNKS[i]['source'],
