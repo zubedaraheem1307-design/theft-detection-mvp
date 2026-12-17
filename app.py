@@ -81,7 +81,7 @@ if question:
     try:
         with st.spinner('Checking the records...'):
             out = answer(question, st.session_state.messages)
-       except Exception as e:
+    except Exception as e:
         out = {'answer': 'Sorry, the assistant is unavailable right now. '
                          'Please try again in a minute.',
                'sources': [], 'pending_action': None}
