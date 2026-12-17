@@ -26,20 +26,19 @@ st.set_page_config(
 
 
 # ==================================================
-# CUSTOM CSS
+# CUSTOM STYLING
 # ==================================================
 
 st.markdown("""
 <style>
 
 /* Background */
-
 [data-testid="stAppViewContainer"] {
     background: linear-gradient(
         135deg,
-        #f4f8ff 0%,
-        #ffffff 55%,
-        #edf5ff 100%
+        #f2f7ff,
+        #ffffff,
+        #edf5ff
     );
 }
 
@@ -53,208 +52,58 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
-
-/* Main header */
-
-.hero {
-    background: linear-gradient(
-        120deg,
-        #073763,
-        #1265ae,
-        #2788d8
-    );
-    padding: 32px 30px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(15, 78, 140, 0.18);
-    margin-bottom: 25px;
-    color: white;
-}
-
-.hero-content {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.logo {
-    min-width: 68px;
-    height: 68px;
-    background: rgba(255,255,255,0.17);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 43px;
-}
-
-.hero h1 {
-    color: white !important;
-    font-size: 29px !important;
+/* Main title */
+h1 {
+    color: #15528b !important;
     font-weight: 750 !important;
-    margin: 0 !important;
-    line-height: 1.3;
 }
 
-.hero p {
-    color: #e3f1ff !important;
-    font-size: 14px;
-    margin-top: 8px;
-    margin-bottom: 0;
+/* Subheadings */
+h2, h3 {
+    color: #164d83 !important;
 }
-
-.hero-tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 20px;
-    padding: 5px 12px;
-    font-size: 11px;
-    color: white;
-    margin-top: 13px;
-}
-
 
 /* Feature cards */
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 13px;
-    margin-bottom: 28px;
-}
-
-.feature-card {
+[data-testid="stVerticalBlockBorderWrapper"] {
     background: white;
-    border: 1px solid #e2ebf7;
-    border-radius: 14px;
-    padding: 17px;
+    border-radius: 15px;
+    border-color: #dce8f6;
     box-shadow: 0 3px 12px rgba(25, 75, 130, 0.06);
-    transition: transform 0.2s, box-shadow 0.2s;
 }
-
-.feature-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(25, 75, 130, 0.12);
-}
-
-.feature-icon {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.feature-title {
-    color: #164d83;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-
-.feature-description {
-    color: #718096;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-
-/* Chat heading */
-
-.section-heading {
-    color: #164d83;
-    font-size: 19px;
-    font-weight: 700;
-    margin-top: 10px;
-    margin-bottom: 5px;
-}
-
-.section-subtitle {
-    color: #8291a5;
-    font-size: 12px;
-    margin-bottom: 14px;
-}
-
 
 /* Chat messages */
-
 [data-testid="stChatMessage"] {
     background: white;
-    border: 1px solid #e6edf6;
+    border: 1px solid #e2ebf7;
     border-radius: 15px;
     padding: 14px;
     box-shadow: 0 3px 10px rgba(30, 70, 120, 0.04);
     margin-bottom: 12px;
 }
 
-
 /* Chat input */
-
 [data-testid="stChatInput"] {
-    border-radius: 16px;
+    border-radius: 15px;
 }
-
-[data-testid="stChatInput"] textarea {
-    background: white;
-    border-radius: 14px;
-}
-
 
 /* Buttons */
-
 .stButton > button {
     border-radius: 10px;
     font-weight: 600;
-    transition: all 0.2s;
 }
 
 .stButton > button[kind="primary"] {
-    background: linear-gradient(
-        120deg,
-        #1265ae,
-        #2788d8
-    );
-    border: none;
+    background: #176bb2;
     color: white;
+    border: none;
 }
-
-
-/* Alerts */
-
-[data-testid="stAlert"] {
-    border-radius: 13px;
-}
-
 
 /* Footer */
-
 .footer {
     text-align: center;
-    color: #9aa9ba;
-    font-size: 11px;
+    color: #8495aa;
+    font-size: 12px;
     padding: 25px 0 5px 0;
-}
-
-
-/* Mobile responsive */
-
-@media (max-width: 650px) {
-
-    .hero {
-        padding: 22px 17px;
-    }
-
-    .hero h1 {
-        font-size: 21px !important;
-    }
-
-    .logo {
-        min-width: 52px;
-        height: 52px;
-        font-size: 32px;
-    }
-
-    .feature-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 </style>
@@ -265,81 +114,60 @@ st.markdown("""
 # APPLICATION HEADER
 # ==================================================
 
-st.markdown("""
-<div class="hero">
-    <div class="hero-content">
+col1, col2 = st.columns([1, 8])
 
-        <div class="logo">⚡</div>
+with col1:
+    st.markdown(
+        "<div style='font-size:55px; text-align:center;'>⚡</div>",
+        unsafe_allow_html=True
+    )
 
-        <div>
-            <h1>Electricity Theft Detection Assistant</h1>
+with col2:
+    st.title("Electricity Theft Detection Assistant")
 
-            <p>
-                Intelligent electricity monitoring and anomaly detection.
-                <br>
-                Ask questions, explore records, and review unusual consumption.
-            </p>
+    st.caption(
+        "Intelligent electricity monitoring and anomaly detection."
+    )
 
-            <span class="hero-tag">
-                ✦ AI-Powered Monitoring Assistant
-            </span>
-        </div>
-
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.info(
+    "⚡ AI-powered monitoring | RAG | Intelligent Agent | Human Approval"
+)
 
 
 # ==================================================
 # FEATURE CARDS
 # ==================================================
 
-st.markdown("""
-<div class="feature-grid">
+st.subheader("Explore Assistant Features")
 
-    <div class="feature-card">
-        <div class="feature-icon">🔎</div>
+c1, c2, c3 = st.columns(3)
 
-        <div class="feature-title">
-            Smart Record Search
-        </div>
+with c1:
+    with st.container(border=True):
+        st.markdown("## 🔎")
+        st.markdown("**Smart Record Search**")
+        st.caption(
+            "Retrieve relevant information using "
+            "Retrieval-Augmented Generation (RAG)."
+        )
 
-        <div class="feature-description">
-            Retrieve relevant information using
-            Retrieval-Augmented Generation (RAG).
-        </div>
-    </div>
+with c2:
+    with st.container(border=True):
+        st.markdown("## 🤖")
+        st.markdown("**AI Assistant**")
+        st.caption(
+            "Get answers and assistance through "
+            "an intelligent agent."
+        )
 
-
-    <div class="feature-card">
-        <div class="feature-icon">🤖</div>
-
-        <div class="feature-title">
-            AI Assistant
-        </div>
-
-        <div class="feature-description">
-            Get answers and assistance through
-            an intelligent agent.
-        </div>
-    </div>
-
-
-    <div class="feature-card">
-        <div class="feature-icon">🛡️</div>
-
-        <div class="feature-title">
-            Human Approval
-        </div>
-
-        <div class="feature-description">
-            Review and confirm proposed actions
-            before execution.
-        </div>
-    </div>
-
-</div>
-""", unsafe_allow_html=True)
+with c3:
+    with st.container(border=True):
+        st.markdown("## 🛡️")
+        st.markdown("**Human Approval**")
+        st.caption(
+            "Review and confirm proposed actions "
+            "before execution."
+        )
 
 
 # ==================================================
@@ -402,18 +230,17 @@ def log_event(kind, question='', reply='', extra=''):
 
 
 # ==================================================
-# CHAT SECTION HEADING
+# CHAT SECTION
 # ==================================================
 
-st.markdown("""
-<div class="section-heading">
-    💬 Assistant Chat
-</div>
+st.divider()
 
-<div class="section-subtitle">
-    Ask about meters, unusual usage, inspections, and electricity records.
-</div>
-""", unsafe_allow_html=True)
+st.subheader("💬 Assistant Chat")
+
+st.caption(
+    "Ask about meters, unusual usage, inspections, "
+    "and electricity records."
+)
 
 
 # ==================================================
@@ -477,7 +304,7 @@ if st.session_state.pending:
     act = st.session_state.pending
 
     st.warning(
-        f"⚠️ Confirm this action: {act['summary']}"
+        f"Confirm this action: {act['summary']}"
     )
 
     c1, c2 = st.columns(2)
@@ -543,7 +370,7 @@ if question:
 
     try:
 
-        with st.spinner('🔎 Checking the records...'):
+        with st.spinner('Checking the records...'):
 
             out = answer(
                 question,
@@ -571,13 +398,9 @@ if question:
     secs = time.perf_counter() - t0
 
     st.session_state.messages.append({
-
         'role': 'assistant',
-
         'content': out['answer'],
-
         'sources': out.get('sources', []),
-
         'question': question
     })
 
@@ -597,14 +420,12 @@ if question:
 # FOOTER
 # ==================================================
 
+st.divider()
+
 st.markdown("""
 <div class="footer">
-
     ⚡ Electricity Theft Detection Assistant
-
     <br>
-
     Intelligent Monitoring • RAG • AI Agent
-
 </div>
 """, unsafe_allow_html=True)
