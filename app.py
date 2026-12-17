@@ -82,7 +82,7 @@ if question:
         with st.spinner('Checking the records...'):
             out = answer(question, st.session_state.messages)
     except Exception as e:  # never show a stack trace
-        out = {'answer': f'DEBUG {type(e).__name__}: {e} ' 
+     out = {'answer': 'Sorry, the assistant is unavailable right now. '
                          'Please try again in a minute.',
                'sources': [], 'pending_action': None}
         log_event('error', question, '', type(e).__name__)
