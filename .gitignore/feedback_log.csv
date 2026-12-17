@@ -1,0 +1,34 @@
+time,kind,question,reply,extra
+2026-12-16T16:27:23,error,"If my meter display is washed out, for how long can the DISCO bill me on average?",,JSONDecodeError
+2026-12-16T16:27:23,answer,"If my meter display is washed out, for how long can the DISCO bill me on average?","Sorry, the assistant is unavailable right now. Please try again in a minute.",7.09s
+2026-12-16T16:28:02,error,What is the market price of a Siemens smart meter in 2027?,,JSONDecodeError
+2026-12-16T16:28:02,answer,What is the market price of a Siemens smart meter in 2027?,"Sorry, the assistant is unavailable right now. Please try again in a minute.",3.77s
+2026-12-16T16:28:28,answer,Schedule an inspection for meter M-102 on 2026-12-20 because readings dropped 70 percent,Please confirm this inspection request.,1.69s
+2026-12-16T16:30:45,action,,Done: Inspection for meter M-102 on 2026-12-20: readings dropped 70 percent,create_inspection_request
+2026-12-16T16:31:01,error,"If my meter display is washed out, for how long can the DISCO bill me on average?",,JSONDecodeError
+2026-12-16T16:31:01,answer,"If my meter display is washed out, for how long can the DISCO bill me on average?","Sorry, the assistant is unavailable right now. Please try again in a minute.",2.38s
+2026-12-16T16:33:47,error,"If my meter display is washed out, for how long can the DISCO bill me on average?",,JSONDecodeError
+2026-12-16T16:33:47,answer,"If my meter display is washed out, for how long can the DISCO bill me on average?","Sorry, the assistant is unavailable right now. Please try again in a minute.",2.60s
+2026-12-16T16:50:50,answer,"If my meter display is washed out, for how long can the DISCO bill me on average?","If your meter display is washed out, the DISCO may bill you on an average basis for a maximum period of **two months**, after which the meter must be replaced and its data retrieved to adjust the previously issued average bills (*detection_bill_faq.txt*, page 1; *nepra_consumer_service_manual_2021.p",48.45s
+2026-12-16T16:51:15,answer,What is the market price of a Siemens smart meter in 2027?,I could not find this in the documents.,9.37s
+2026-12-16T16:51:43,answer,Schedule an inspection for meter M-102 on 2026-12-20 because readings dropped 70 percent,Please confirm this inspection request.,0.93s
+2026-12-16T16:57:02,answer,A meter usually records 400 units a month but now shows 120. How big is the change?,The reading shows a 70.0% decrease (deviation of -70.0%) from the typical monthly value.,9.69s
+2026-12-16T16:57:33,answer,"Please get a team to check meter M-102 on 20 December 2026, its usage fell sharply.",Please confirm this inspection request.,4.46s
+2026-12-16T16:57:54,action,,Done: Inspection for meter M-102 on 2026-12-20: Usage fell sharply,create_inspection_request
+2026-12-16T17:11:49,answer,I want a team to check meter M-102 on 20 December 2026 because its usage fell sharply. Arrange it.,Please confirm this inspection request.,7.88s
+2026-12-16T17:11:52,action,,Done: Inspection for meter M-102 on 2026-12-20: Usage fell sharply,create_inspection_request
+2026-12-16T17:12:16,answer,"A meter usually records 400 units a month, but this month it shows 120. Find out how big the change is.",The deviation is -70.0% (a 70% decrease below typical usage).,6.05s
+2026-12-16T17:13:54,answer,i think my bill got extra units this month,"Billing complaints such as errors in bills (wrong meter readings or calculation of charges) are entertained for redressal and reply within 7 days from the receipt of the complaint (NEPRA Consumer Service Manual 2021, page 64).",12.98s
+2026-12-16T17:14:53,answer,didnt get my bill this month,"SDO/AM(O), RO/AM(CS), and Incharge Customer Services Centers are competent to issue duplicate bills on the same day, and consumers can also download their electricity bills from the DISCO's website (NEPRA Consumer Service Manual 2021, page 65 and 50).",10.81s
+2026-12-17T09:43:43,error,A meter usually records 400 units but now shows 120. How big is the change?,,KeyError
+2026-12-17T09:43:43,answer,A meter usually records 400 units but now shows 120. How big is the change?,"Sorry, the assistant is unavailable right now. Please try again in a minute.",9.90s
+2026-12-17T09:55:14,answer,"If my meter display is washed out, for how long can the DISCO bill me on average?","DISCO may bill on average for up to two months (`detection_bill_faq.txt`, page 1).",77.58s
+2026-12-17T09:55:50,answer,how to check bill,I could not find this in the documents.,2.01s
+2026-12-17T09:57:46,answer,didnt get my bill,I could not find this in the documents.,2.02s
+2026-12-17T10:33:47,error,What is the market price of a Siemens smart meter in 2027?,,TimeoutError
+2026-12-17T10:33:47,answer,What is the market price of a Siemens smart meter in 2027?,"Sorry, the assistant is unavailable right now. Please try again in a minute.",131.30s
+2026-12-17T10:38:29,answer,What is the market price of a Siemens smart meter in 2027?,I could not find this in the documents.,40.07s
+2026-12-17T10:39:19,answer,Schedule an inspection for meter M-102 on 2026-12-20 because readings dropped 70 percent,Please confirm this inspection request.,0.97s
+2026-12-17T10:39:23,action,,Done: Inspection for meter M-102 on 2026-12-20: readings dropped 70 percent. The inspection request was created (reference number 1).,create_inspection_request
+2026-12-17T10:39:43,answer,"If my meter display is washed out, for how long can the DISCO bill me on average?","DISCO must replace the meter and may bill on average for up to two months (`detection_bill_faq.txt`, page 1).",1.50s
+2026-12-17T10:40:30,answer,i am not finding my bill on website,"Electricity bills shall be available on DISCO's website for downloading and payment (`nepra_consumer_service_manual_2021.pdf`, page 50).",1.62s
