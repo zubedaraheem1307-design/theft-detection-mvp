@@ -1,0 +1,12 @@
+Requirements
+ · TXT
+streamlit
+numpy
+pandas
+mcp
+# Add the package for your LLM provider and embeddings below, exactly as imported in product.py
+# (run: pipreqs . --force   on your computer to list them), for example:
+# openai
+# anthropic
+# google-generativeai
+ 
