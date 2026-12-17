@@ -12,7 +12,10 @@ import streamlit as st
 from product import answer, execute_action
 
 
-# ---- PAGE CONFIGURATION ----
+# ==================================================
+# PAGE CONFIGURATION
+# ==================================================
+
 LOG = 'feedback_log.csv'
 
 st.set_page_config(
@@ -22,13 +25,22 @@ st.set_page_config(
 )
 
 
-# ---- CUSTOM CSS ----
+# ==================================================
+# CUSTOM CSS
+# ==================================================
+
 st.markdown("""
 <style>
 
-/* Main background */
+/* Background */
+
 [data-testid="stAppViewContainer"] {
-    background: linear-gradient(135deg, #f4f8ff 0%, #ffffff 55%, #edf5ff 100%);
+    background: linear-gradient(
+        135deg,
+        #f4f8ff 0%,
+        #ffffff 55%,
+        #edf5ff 100%
+    );
 }
 
 [data-testid="stHeader"] {
@@ -41,9 +53,16 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
+
 /* Main header */
+
 .hero {
-    background: linear-gradient(120deg, #073763, #1265ae, #2788d8);
+    background: linear-gradient(
+        120deg,
+        #073763,
+        #1265ae,
+        #2788d8
+    );
     padding: 32px 30px;
     border-radius: 20px;
     box-shadow: 0 8px 25px rgba(15, 78, 140, 0.18);
@@ -95,7 +114,9 @@ st.markdown("""
     margin-top: 13px;
 }
 
+
 /* Feature cards */
+
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -135,7 +156,9 @@ st.markdown("""
     line-height: 1.5;
 }
 
-/* Section heading */
+
+/* Chat heading */
+
 .section-heading {
     color: #164d83;
     font-size: 19px;
@@ -150,7 +173,9 @@ st.markdown("""
     margin-bottom: 14px;
 }
 
+
 /* Chat messages */
+
 [data-testid="stChatMessage"] {
     background: white;
     border: 1px solid #e6edf6;
@@ -160,7 +185,9 @@ st.markdown("""
     margin-bottom: 12px;
 }
 
+
 /* Chat input */
+
 [data-testid="stChatInput"] {
     border-radius: 16px;
 }
@@ -170,7 +197,9 @@ st.markdown("""
     border-radius: 14px;
 }
 
+
 /* Buttons */
+
 .stButton > button {
     border-radius: 10px;
     font-weight: 600;
@@ -178,16 +207,25 @@ st.markdown("""
 }
 
 .stButton > button[kind="primary"] {
-    background: linear-gradient(120deg, #1265ae, #2788d8);
+    background: linear-gradient(
+        120deg,
+        #1265ae,
+        #2788d8
+    );
     border: none;
+    color: white;
 }
 
-/* Warnings */
+
+/* Alerts */
+
 [data-testid="stAlert"] {
     border-radius: 13px;
 }
 
+
 /* Footer */
+
 .footer {
     text-align: center;
     color: #9aa9ba;
@@ -195,8 +233,11 @@ st.markdown("""
     padding: 25px 0 5px 0;
 }
 
-/* Responsive design */
+
+/* Mobile responsive */
+
 @media (max-width: 650px) {
+
     .hero {
         padding: 22px 17px;
     }
@@ -220,52 +261,77 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ---- MAIN HEADER ----
+# ==================================================
+# APPLICATION HEADER
+# ==================================================
+
 st.markdown("""
 <div class="hero">
     <div class="hero-content">
+
         <div class="logo">⚡</div>
+
         <div>
             <h1>Electricity Theft Detection Assistant</h1>
+
             <p>
                 Intelligent electricity monitoring and anomaly detection.
                 <br>
                 Ask questions, explore records, and review unusual consumption.
             </p>
+
             <span class="hero-tag">
                 ✦ AI-Powered Monitoring Assistant
             </span>
         </div>
+
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 
-# ---- FEATURE CARDS ----
+# ==================================================
+# FEATURE CARDS
+# ==================================================
+
 st.markdown("""
 <div class="feature-grid">
 
     <div class="feature-card">
         <div class="feature-icon">🔎</div>
-        <div class="feature-title">Smart Record Search</div>
+
+        <div class="feature-title">
+            Smart Record Search
+        </div>
+
         <div class="feature-description">
             Retrieve relevant information using
             Retrieval-Augmented Generation (RAG).
         </div>
     </div>
 
+
     <div class="feature-card">
         <div class="feature-icon">🤖</div>
-        <div class="feature-title">AI Assistant</div>
+
+        <div class="feature-title">
+            AI Assistant
+        </div>
+
         <div class="feature-description">
             Get answers and assistance through
             an intelligent agent.
         </div>
     </div>
 
+
     <div class="feature-card">
         <div class="feature-icon">🛡️</div>
-        <div class="feature-title">Human Approval</div>
+
+        <div class="feature-title">
+            Human Approval
+        </div>
+
         <div class="feature-description">
             Review and confirm proposed actions
             before execution.
@@ -276,16 +342,24 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ---- SESSION STATE ----
+# ==================================================
+# SESSION STATE
+# ==================================================
+
 if 'messages' not in st.session_state:
     st.session_state.messages = []
     st.session_state.pending = None
 
 
-# ---- PRIVACY MASKING ----
+# ==================================================
+# PRIVACY MASKING
+# ==================================================
+
 MASKS = [
     (r'\b\d{5}-\d{7}-\d\b', '[CNIC]'),
+
     (r'(?:\+92[- ]?|\b0)3\d{2}[- ]?\d{7}\b', '[PHONE]'),
+
     (r'\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b', '[EMAIL]')
 ]
 
@@ -293,14 +367,20 @@ MASKS = [
 def mask(text):
     for pat, tag in MASKS:
         text = re.sub(pat, tag, text)
+
     return text
 
 
-# ---- FEEDBACK AND ACTIVITY LOGGING ----
+# ==================================================
+# FEEDBACK AND ACTIVITY LOGGING
+# ==================================================
+
 def log_event(kind, question='', reply='', extra=''):
+
     new = not os.path.exists(LOG)
 
     with open(LOG, 'a', newline='', encoding='utf-8') as f:
+
         w = csv.writer(f)
 
         if new:
@@ -321,16 +401,25 @@ def log_event(kind, question='', reply='', extra=''):
         ])
 
 
-# ---- CHAT SECTION ----
+# ==================================================
+# CHAT SECTION HEADING
+# ==================================================
+
 st.markdown("""
-<div class="section-heading">💬 Assistant Chat</div>
+<div class="section-heading">
+    💬 Assistant Chat
+</div>
+
 <div class="section-subtitle">
     Ask about meters, unusual usage, inspections, and electricity records.
 </div>
 """, unsafe_allow_html=True)
 
 
-# ---- DISPLAY CONVERSATION HISTORY ----
+# ==================================================
+# DISPLAY CONVERSATION HISTORY
+# ==================================================
+
 for i, m in enumerate(st.session_state.messages):
 
     with st.chat_message(m['role']):
@@ -338,6 +427,7 @@ for i, m in enumerate(st.session_state.messages):
         st.write(m['content'])
 
         if m.get('sources'):
+
             st.caption(
                 'Sources: ' + '; '.join(m['sources'])
             )
@@ -356,6 +446,7 @@ for i, m in enumerate(st.session_state.messages):
             c1, c2, _ = st.columns([1, 1, 8])
 
             if c1.button('👍', key=f'up{i}'):
+
                 m['rated'] = 'up'
 
                 log_event(
@@ -366,6 +457,7 @@ for i, m in enumerate(st.session_state.messages):
                 )
 
             if c2.button('👎', key=f'down{i}'):
+
                 m['rated'] = 'down'
 
                 log_event(
@@ -376,7 +468,10 @@ for i, m in enumerate(st.session_state.messages):
                 )
 
 
-# ---- ACTION WAITING FOR USER CONFIRMATION ----
+# ==================================================
+# ACTION WAITING FOR USER CONFIRMATION
+# ==================================================
+
 if st.session_state.pending:
 
     act = st.session_state.pending
@@ -387,7 +482,10 @@ if st.session_state.pending:
 
     c1, c2 = st.columns(2)
 
-    if c1.button('✓ Confirm Action', type='primary'):
+    if c1.button(
+        '✓ Confirm Action',
+        type='primary'
+    ):
 
         result = execute_action(act)
 
@@ -426,7 +524,10 @@ if st.session_state.pending:
         st.rerun()
 
 
-# ---- NEW QUESTION ----
+# ==================================================
+# NEW QUESTION
+# ==================================================
+
 question = st.chat_input(
     '⚡ Ask about meters, unusual usage, inspections...'
 )
@@ -470,9 +571,13 @@ if question:
     secs = time.perf_counter() - t0
 
     st.session_state.messages.append({
+
         'role': 'assistant',
+
         'content': out['answer'],
+
         'sources': out.get('sources', []),
+
         'question': question
     })
 
@@ -488,11 +593,18 @@ if question:
     st.rerun()
 
 
-# ---- FOOTER ----
+# ==================================================
+# FOOTER
+# ==================================================
+
 st.markdown("""
 <div class="footer">
+
     ⚡ Electricity Theft Detection Assistant
+
     <br>
+
     Intelligent Monitoring • RAG • AI Agent
+
 </div>
 """, unsafe_allow_html=True)
