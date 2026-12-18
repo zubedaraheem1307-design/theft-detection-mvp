@@ -35,9 +35,9 @@ Run it from the folder that contains `app.py`, `product.py` and `theft_server.py
 3. Under **Advanced settings, Secrets**, add: `LLM_API_KEY = "your_key_here"`.
 4. Deploy and test a cited answer, a refusal and a confirmed action. The first question is slow while the embedding model downloads.
  
-Live app: [PASTE YOUR STREAMLIT LINK HERE]
-Code: [PASTE YOUR GITHUB REPO LINK HERE]
-Analysis notebook: [PASTE YOUR KAGGLE NOTEBOOK LINK HERE]
+Live app: https://theft-detection-mvp-nqhwmn9kwzki6w6d63kmhf.streamlit.app/
+Code: https://github.com/zubedaraheem1307-design/theft-detection-mvp
+Analysis notebook: https://www.kaggle.com/code/zubedaraheem/lab12-week12-analysis-team
  
 ## Week 12: MVP and User Testing
 - Riskiest assumption: staff will trust an answer because it shows its source (task T1 checks it).
@@ -51,10 +51,9 @@ Analysis notebook: [PASTE YOUR KAGGLE NOTEBOOK LINK HERE]
 - App log (team testing, not users): 14 questions, 4 errors, latency p50 6.6 s and p95 25.4 s, 0 ratings, 3 inspection requests confirmed and 0 cancelled.
  
 ### Non-code work (for individual credit)
-- [NAME]: recruiting users and facilitating sessions
-- [NAME]: note-taking and analysis notebook
-- [NAME]: slides, demo video, deployment
+- Luqman Khan: recruiting users and facilitating sessions
+- Fatima Akhtar: note-taking and analysis notebook
+- Zubeda Raheem: slides, demo video, deployment
  
-## Limits
-Five users from four different groups, so no single group is covered well. No quality evaluation was run on the Week 12 app. The feedback log from team testing is not user data. Inspection requests are a prototype and are not sent to a real DISCO system.
+
  
