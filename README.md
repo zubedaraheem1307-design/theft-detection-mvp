@@ -37,7 +37,7 @@ Run it from the folder that contains `app.py`, `product.py` and `theft_server.py
  
 Live app: https://theft-detection-mvp-nqhwmn9kwzki6w6d63kmhf.streamlit.app/
 Code: https://github.com/zubedaraheem1307-design/theft-detection-mvp
-Analysis notebook: https://www.kaggle.com/code/zubedaraheem/lab12-week12-analysis-team
+Analysis notebook: lab12-week12-analysis-team.ipynb
  
 ## Week 12: MVP and User Testing
 - Riskiest assumption: staff will trust an answer because it shows its source (task T1 checks it).
