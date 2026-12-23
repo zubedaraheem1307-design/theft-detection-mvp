@@ -1,0 +1,10 @@
+.git
+.github
+__pycache__/
+*.pyc
+.env
+*.db
+mlruns/
+feedback_log.csv
+notebooks/
+tests/
