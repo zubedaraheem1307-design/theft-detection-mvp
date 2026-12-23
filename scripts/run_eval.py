@@ -33,6 +33,7 @@ def evaluate(path='evals/questions.csv'):
             ok = r.must_include.lower() in text
         else:                                   # must refuse, not invent
             ok = 'could not find' in text or 'not in the documents' in text
+        if not ok: print('FAILED:', r.question, '->', out['answer'])
         rows.append({'question': r.question, 'ok': ok, 'seconds': secs,
                      'answerable': bool(r.answerable)})
     df = pd.DataFrame(rows)
