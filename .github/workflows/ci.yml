@@ -26,9 +26,44 @@ jobs:
           python scripts/check_regression.py
           evals/metrics.json evals/baseline.json
 
-  image:                      # optional job: proves the Dockerfile builds
-    runs-on: ubuntu-latest    # GitHub's runners have Docker installed
+  image:
+    runs-on: ubuntu-latest
     needs: test-and-gate
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -t helpdesk:ci .
+      - name: Build and report size
+        run: |
+          docker build -t helpdesk:ci .
+          docker images helpdesk:ci
+      - name: Health and non-root check
+        run: |
+          status() { docker inspect -f '{{.State.Health.Status}}' helpdesk; }
+          docker run -d --name helpdesk helpdesk:ci
+          start=$(date +%s)
+          until [ "$(status)" = healthy ]; do
+            if [ $(( $(date +%s) - start )) -gt 120 ]; then docker logs helpdesk; exit 1; fi
+            sleep 2
+          done
+          echo "HEALTHY after $(( $(date +%s) - start )) s"
+          docker exec helpdesk id
+          docker kill --signal=STOP helpdesk
+          start=$(date +%s)
+          until [ "$(status)" = unhealthy ]; do
+            if [ $(( $(date +%s) - start )) -gt 180 ]; then exit 1; fi
+            sleep 5
+          done
+          echo "UNHEALTHY $(( $(date +%s) - start )) s after the app was frozen"
+          docker rm -f helpdesk
+      - name: Layer caching comparison
+        run: |
+          timed() {
+            start=$(date +%s.%N)
+            docker build -q "$@" . > /dev/null
+            echo "$(echo "$(date +%s.%N) - $start" | bc) s"
+          }
+          echo "# change 1" >> app.py
+          echo "Rebuild, requirements copied first: $(timed -t helpdesk:good)"
+          sed 's/^COPY requirements.txt .*/COPY . ./' Dockerfile > /tmp/Dockerfile.bad
+          docker build -q -f /tmp/Dockerfile.bad -t helpdesk:bad . > /dev/null
+          echo "# change 2" >> app.py
+          echo "Rebuild, all code copied first: $(timed -f /tmp/Dockerfile.bad -t helpdesk:bad)"
