@@ -77,7 +77,7 @@ def _result(text, sources=(), pending=None):
     return {'answer': text, 'sources': list(sources), 'pending_action': pending}
 
 
-def answer(question: str, history: list) -> dict:
+def _answer(question: str, history: list) -> dict:
     """Return {'answer': str, 'sources': [str], 'pending_action': dict|None}."""
     _start()
     llm = OpenAI(api_key=os.environ['LLM_API_KEY'], base_url=BASE_URL,
@@ -156,3 +156,20 @@ def execute_action(action: dict) -> str:
         return f'Not done: {out}'
     return (f"Done: {action['summary']}. The inspection request was created "
             f"(reference number {result.get('id')}).")
+
+
+import time
+from monitoring.logs import log_event
+
+
+def answer(question: str, history: list) -> dict:
+    """Same contract as before, plus one JSON log line per request."""
+    t0 = time.perf_counter()
+    out = _answer(question, history)
+    log_event('answer',
+              latency_ms=round((time.perf_counter() - t0) * 1000),
+              question_len=len(question),
+              sources=len(out['sources']),
+              refused=REFUSAL in out['answer'],
+              action_proposed=out['pending_action'] is not None)
+    return out
